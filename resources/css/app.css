@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-surface-primary text-content-primary antialiased;
+    }
+
+    hr {
+        @apply border-surface-border;
+    }
+
+    select option {
+        @apply bg-surface-elevated text-content-primary;
+    }
+}
+
+@layer components {
+    .theme-input,
+    .theme-textarea {
+        @apply block w-full px-4 py-3 rounded-md border border-surface-border bg-surface-elevated text-content-primary placeholder-content-secondary focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .theme-upload-zone {
+        @apply flex flex-col justify-center w-full items-center bg-surface-elevated rounded-lg border-2 border-dashed border-surface-border min-h-[160px] text-content-secondary;
+    }
+
+    .theme-label {
+        @apply text-sm mb-2 block text-content-primary;
+    }
+
+    .theme-card {
+        @apply bg-surface-card border border-surface-border rounded-lg;
+    }
+
+    .theme-section {
+        @apply bg-surface-secondary;
+    }
+
+    .theme-link {
+        @apply text-accent hover:text-accent-hover underline-offset-2 hover:underline transition-colors;
+    }
+
+    .theme-alert-error {
+        @apply p-4 mb-4 text-sm rounded-lg bg-red-950/40 text-red-200 border border-red-900/60;
+    }
+
+    .theme-badge {
+        @apply bg-surface-elevated text-content-secondary py-2 px-3 text-sm rounded-md border border-surface-border;
+    }
+
+    .btn-primary {
+        @apply w-full py-3 px-4 text-sm tracking-wider font-semibold text-surface-primary bg-accent hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-card rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    .btn-outline-accent {
+        @apply duration-500 flex gap-2 items-center justify-center w-full py-3 px-3 text-sm tracking-wider border-2 border-accent font-semibold text-accent hover:bg-accent hover:text-surface-primary focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-card rounded-md transition-colors;
+    }
+
+    .theme-pagination-link {
+        @apply flex items-center justify-center px-4 h-10 leading-tight text-content-secondary bg-surface-card border border-surface-border hover:bg-surface-elevated hover:text-content-primary transition-colors;
+    }
+
+    .theme-pagination-active {
+        @apply z-10 flex items-center justify-center px-4 h-10 leading-tight text-surface-primary border border-accent bg-accent;
+    }
+}
