@@ -53,22 +53,15 @@ it('prevents a customer from listing another users car', function () {
         ->assertSessionHasErrors('car_id');
 });
 
-it('lets a customer create an advertisement listing as pending payment', function () {
+it('prevents a customer from creating an advertisement listing', function () {
     $customer = User::factory()->customer()->create();
     $car = ownedCarFor($customer);
 
     $this->actingAs($customer)
         ->post(route('listings.advertisement.store'), [
             'car_id' => $car->id,
-            'allow_dealer_offers' => '1',
         ])
-        ->assertRedirect();
-
-    $listing = CarListing::query()->where('car_id', $car->id)->first();
-    expect($listing->listing_type)->toBe(ListingType::Advertisement);
-    expect($listing->status)->toBe(CarListingStatus::PendingPayment);
-    expect($listing->published_at)->toBeNull();
-    expect($listing->allow_dealer_offers)->toBeTrue();
+        ->assertForbidden();
 });
 
 it('lets an approved dealer create an advertisement listing', function () {
@@ -116,16 +109,14 @@ it('prevents duplicate active listings of the same type', function () {
         ->toThrow(\Illuminate\Validation\ValidationException::class);
 });
 
-it('allows the same car to have both listing types', function () {
+it('does not let a customer open an advertisement on a bidding car', function () {
     $customer = User::factory()->customer()->create();
     $car = ownedCarFor($customer);
 
     $this->service->createBiddingListing($customer, $car, now()->addWeek());
-    $this->service->createAdvertisementListing($customer, $car, false);
 
-    expect($car->listings()->count())->toBe(2);
-    expect($car->listings()->where('listing_type', ListingType::Bidding)->count())->toBe(1);
-    expect($car->listings()->where('listing_type', ListingType::Advertisement)->count())->toBe(1);
+    expect(fn () => $this->service->createAdvertisementListing($customer, $car, false))
+        ->toThrow(\Illuminate\Validation\ValidationException::class);
 });
 
 it('preserves closed listing history', function () {
@@ -156,10 +147,11 @@ it('rejects invalid bidding closing dates in the past', function () {
 });
 
 it('keeps advertisements from becoming active without payment verification', function () {
-    $customer = User::factory()->customer()->create();
-    $car = ownedCarFor($customer);
+    $dealer = User::factory()->dealer()->create();
+    DealerProfile::factory()->for($dealer)->approved()->create(['advertisement_slots' => 0]);
+    $car = ownedCarFor($dealer);
 
-    $listing = $this->service->createAdvertisementListing($customer, $car, false);
+    $listing = $this->service->createAdvertisementListing($dealer, $car, false);
 
     expect($listing->status)->not->toBe(CarListingStatus::Active);
 

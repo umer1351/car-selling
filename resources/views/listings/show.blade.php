@@ -37,8 +37,8 @@
                 @endif
                 @if ($listing->listing_type->value === 'advertisement')
                     <div class="flex justify-between gap-4">
-                        <dt class="text-content-secondary">Dealer offers</dt>
-                        <dd class="text-content-primary">{{ $listing->allow_dealer_offers ? 'Enabled' : 'Disabled' }}</dd>
+                        <dt class="text-content-secondary">Shown as</dt>
+                        <dd class="text-content-primary">Dealer advertisement. Buyers contact Harry's Auto Hub.</dd>
                     </div>
                 @endif
                 @if ($listing->closed_at)

@@ -28,7 +28,7 @@ class CarListingPolicy
 
     public function createAdvertisement(User $user, ?CarListing $carListing = null): bool
     {
-        return $user->isCustomer() || $user->isApprovedDealer();
+        return $user->isApprovedDealer();
     }
 
     public function createForCar(User $user, Car $car, ListingType $type): bool
@@ -79,7 +79,7 @@ class CarListingPolicy
             return false;
         }
 
-        if (! $this->createAdvertisement($user)) {
+        if (! $user->isCustomer() && ! $user->isApprovedDealer()) {
             return false;
         }
 

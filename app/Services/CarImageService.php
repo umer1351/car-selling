@@ -22,7 +22,7 @@ class CarImageService
     public static function storeImageRules(): array
     {
         return [
-            'images' => ['nullable', 'array', 'max:'.self::MAX_IMAGES],
+            'images' => ['required', 'array', 'min:1', 'max:'.self::MAX_IMAGES],
             'images.*' => ['image', 'mimes:jpeg,jpg,png,webp,gif', 'max:'.self::MAX_FILE_KILOBYTES],
             'primary_new_index' => ['nullable', 'integer', 'min:0'],
         ];

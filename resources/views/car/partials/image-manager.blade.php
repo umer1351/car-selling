@@ -12,7 +12,7 @@
     ])->values();
 @endphp
 <x-form-section title="Photos">
-    <p class="text-sm text-content-secondary">Upload up to {{ $maxImages }} images. The primary photo appears on marketplace cards.</p>
+    <p class="text-sm text-content-secondary">Upload at least one photo, up to {{ $maxImages }}. The primary photo appears on marketplace cards.</p>
     @error('images')
         <span class="text-red-500 text-sm block">{{ $message }}</span>
     @enderror

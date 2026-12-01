@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\ListingType;
+use App\Enums\CarListingStatus;
 use App\Models\Car;
 use App\Models\CarListing;
 use App\Http\Requests\StoreAdvertisementListingRequest;
@@ -78,9 +78,9 @@ class CarListingController extends Controller
             ->orderByDesc('created_at')
             ->get();
 
-        $canEnableDealerOffers = auth()->user()->isCustomer();
+        $advertisementSlots = (int) (auth()->user()->dealerProfile?->advertisement_slots ?? 0);
 
-        return view('listings.advertisement.create', compact('cars', 'canEnableDealerOffers'));
+        return view('listings.advertisement.create', compact('cars', 'advertisementSlots'));
     }
 
     public function storeAdvertisement(StoreAdvertisementListingRequest $request): RedirectResponse
@@ -95,9 +95,13 @@ class CarListingController extends Controller
             (bool) $request->boolean('allow_dealer_offers')
         );
 
+        $message = $listing->status === CarListingStatus::Active
+            ? 'Advertisement is live. One advertisement slot was used.'
+            : 'Advertisement saved. Upload your payment receipt before it can go live.';
+
         return redirect()
             ->route('listings.show', $listing)
-            ->with('success', 'Advertisement listing saved. Payment is required before it can go live.');
+            ->with('success', $message);
     }
 
     public function show(CarListing $carListing): View

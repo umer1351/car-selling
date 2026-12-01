@@ -3,12 +3,20 @@
         <header class="flex flex-wrap justify-between gap-3 items-end">
             <div>
                 <h1 class="text-3xl font-bold text-content-primary">Marketplace</h1>
-                <p class="text-content-secondary text-sm">Paid advertisements and active bidding listings</p>
+                <p class="text-content-secondary text-sm">
+                    @if ($dealerView)
+                        End-user cars only. Bid here, then message Harry's Auto Hub to close the deal.
+                    @else
+                        Dealer advertisements and end-user cars. Purchases go through Harry's Auto Hub.
+                    @endif
+                </p>
             </div>
+            @unless ($dealerView)
             <div class="flex gap-2">
                 <a href="{{ route('marketplace.index', ['type' => 'advertisement']) }}" class="px-4 py-2 rounded-md text-sm {{ $type === 'advertisement' ? 'btn-primary !w-auto' : 'btn-outline-accent' }}">Advertisements</a>
-                <a href="{{ route('marketplace.index', ['type' => 'bidding']) }}" class="px-4 py-2 rounded-md text-sm {{ $type === 'bidding' ? 'btn-primary !w-auto' : 'btn-outline-accent' }}">Bidding</a>
+                <a href="{{ route('marketplace.index', ['type' => 'bidding']) }}" class="px-4 py-2 rounded-md text-sm {{ $type === 'bidding' ? 'btn-primary !w-auto' : 'btn-outline-accent' }}">End user cars</a>
             </div>
+            @endunless
         </header>
         <form method="GET" class="theme-card p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
             <input type="hidden" name="type" value="{{ $type }}">

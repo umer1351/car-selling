@@ -25,6 +25,7 @@ class BiddingMarketplaceController extends Controller
                 fn ($c) => $c->where('maker_id', $request->integer('maker_id'))
             ))
             ->with([
+                'car.owner',
                 'car.maker',
                 'car.model',
                 'car.primaryImage',
@@ -48,6 +49,8 @@ class BiddingMarketplaceController extends Controller
         abort_unless($carListing->isBiddingListing(), 404);
 
         $carListing->load(['car.maker', 'car.model', 'car.primaryImage', 'car.owner', 'car.city']);
+
+        abort_unless($carListing->car->owner?->isCustomer(), 404);
 
         $myBid = $carListing->bids()
             ->where('dealer_id', auth()->id())

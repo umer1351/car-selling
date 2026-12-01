@@ -12,7 +12,8 @@
                     <thead class="text-xs uppercase bg-surface-elevated text-content-primary">
                         <tr>
                             <th class="px-4 py-3 border-b border-surface-border text-left">Name</th>
-                            <th class="px-4 py-3 border-b border-surface-border text-left">Price (PKR)</th>
+                            <th class="px-4 py-3 border-b border-surface-border text-left">Price (AED)</th>
+                            <th class="px-4 py-3 border-b border-surface-border text-left">Cars</th>
                             <th class="px-4 py-3 border-b border-surface-border text-left">Days</th>
                             <th class="px-4 py-3 border-b border-surface-border text-left">Active</th>
                             <th class="px-4 py-3 border-b border-surface-border text-right">Edit</th>
@@ -23,6 +24,7 @@
                             <tr class="border-b border-surface-border">
                                 <td class="px-4 py-3 text-content-primary">{{ $package->name }}</td>
                                 <td class="px-4 py-3">{{ number_format($package->price) }}</td>
+                                <td class="px-4 py-3">{{ $package->slots }}</td>
                                 <td class="px-4 py-3">{{ $package->duration_days }}</td>
                                 <td class="px-4 py-3">{{ $package->is_active ? 'Yes' : 'No' }}</td>
                                 <td class="px-4 py-3 text-right">

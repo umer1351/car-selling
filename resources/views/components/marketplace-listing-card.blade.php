@@ -9,13 +9,14 @@
         @endif
     </a>
     <div class="p-4 space-y-2 flex-1 flex flex-col">
-        <p class="text-xs uppercase text-content-secondary">{{ $listing->listing_type->label() }}</p>
+        <x-posted-by :dealer="$car->isPostedByDealer()" />
+        <p class="text-xs uppercase text-content-secondary">{{ $listing->isAdvertisementListing() ? 'Advertisement' : 'Open for dealer bids' }}</p>
         <h2 class="font-semibold text-content-primary">{{ $car->year }} {{ $car->maker->name }} {{ $car->model->name }}</h2>
         <p class="text-accent font-bold">PKR {{ number_format($car->price) }}</p>
         <p class="text-xs text-content-secondary">{{ $car->city->name ?? '' }}</p>
         @if ($listing->listing_type->value === 'advertisement')
             <p class="text-xs text-content-secondary">
-                Dealer offers: {{ $listing->allow_dealer_offers ? 'Yes' : 'No' }}
+                Contact Harry's Auto Hub
                 @if ($listing->ends_at)
                     · Expires {{ $listing->ends_at->format('d M Y') }}
                 @endif

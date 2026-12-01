@@ -7,7 +7,8 @@
             @if ($listing->car->primaryImage)
                 <img src="{{ asset('storage/'.$listing->car->primaryImage->image_path) }}" class="w-full max-h-64 object-cover rounded-lg border border-surface-border" alt="">
             @endif
-            <header>
+            <header class="space-y-2">
+                <x-posted-by :dealer="false" />
                 <h1 class="text-2xl font-bold text-content-primary">{{ $listing->car->year }} {{ $listing->car->maker->name }} {{ $listing->car->model->name }}</h1>
                 <p class="text-content-secondary text-sm">{{ $listing->car->city->name ?? '' }}</p>
             </header>
@@ -44,6 +45,7 @@
             @else
                 <p class="text-content-secondary text-sm">This listing is not accepting new offers.</p>
             @endif
+            <x-admin-contact intent="bid" />
         </article>
     </div>
 </x-app-layout>

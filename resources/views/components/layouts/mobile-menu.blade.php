@@ -15,6 +15,9 @@
         </div>
         <div class="h-full flex flex-col items-center justify-center">
             <ul class="flex flex-col items-center justify-between p-6 gap-3">
+                <li><a href="{{ route('about') }}" class="text-content-primary hover:text-accent transition-colors">About</a></li>
+                <li><a href="{{ route('services') }}" class="text-content-primary hover:text-accent transition-colors">Services</a></li>
+                <li><a href="{{ route('contact') }}" class="text-content-primary hover:text-accent transition-colors">Contact</a></li>
                 <li>
                     <a href="{{ route('car.create') }}" class="text-content-primary hover:text-accent transition-colors">Add new car</a>
                 </li>

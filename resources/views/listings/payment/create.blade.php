@@ -18,7 +18,7 @@
                             <option value="" hidden selected>Select package</option>
                             @foreach ($packages as $package)
                                 <option value="{{ $package->id }}" @selected(old('advertisement_package_id') == $package->id)>
-                                    {{ $package->name }} — PKR {{ number_format($package->price) }} / {{ $package->duration_days }} days
+                                    {{ $package->name }} — AED {{ number_format($package->price) }} · {{ $package->slots }} cars / {{ $package->duration_days }} days
                                 </option>
                             @endforeach
                         </select>
@@ -71,7 +71,7 @@
                     @foreach ($payments as $payment)
                         <li class="py-3 flex flex-wrap justify-between gap-2">
                             <div>
-                                <p class="text-content-primary">{{ $payment->package->name }} — PKR {{ number_format($payment->amount) }}</p>
+                                <p class="text-content-primary">{{ $payment->package->name }} — AED {{ number_format($payment->amount) }}</p>
                                 <p class="text-content-secondary text-xs">Ref: {{ $payment->transaction_reference }} · {{ $payment->created_at->format('d-m-Y H:i') }}</p>
                                 @if ($payment->rejection_reason)
                                     <p class="text-red-400 text-xs mt-1">Reason: {{ $payment->rejection_reason }}</p>

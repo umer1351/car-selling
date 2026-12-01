@@ -76,6 +76,13 @@ class Car extends Model
    {
       return $this->hasMany(CarListing::class);
    }
+   public function isPostedByDealer(): bool
+   {
+      $this->loadMissing('owner');
+
+      return (bool) $this->owner?->isDealer();
+   }
+
    public function getCreatedDate(): string
    {
       return (new \Carbon\Carbon($this->created_at))->format('d-m-Y');

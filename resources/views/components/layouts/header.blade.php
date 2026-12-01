@@ -26,10 +26,8 @@
         }
 
         if ($user->isApprovedDealer()) {
-            $myAccountData['Bidding marketplace'] = 'dealer.bidding.index';
+            $myAccountData['End user cars'] = 'dealer.bidding.index';
             $myAccountData['My bids'] = 'dealer.bidding.my-bids';
-            $myAccountData['Advertisement offers'] = 'dealer.advertisement-offers.index';
-            $myAccountData['My ad offers'] = 'dealer.advertisement-offers.my-offers';
             $myAccountData['Dealer portal'] = 'dealer.portal.index';
         }
 

@@ -108,7 +108,7 @@
                 <p class="message">
                     We hope your car sells quickly and easily! If you have any
                     questions or need any assistance, please don't hesitate to
-                    contact us.
+                    contact us at {{ config('harrys.email') }} or {{ config('harrys.phone') }}.
                 </p>
                 <p class="message">
                     Thank you for choosing our website to post your car!

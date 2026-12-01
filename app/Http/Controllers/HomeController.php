@@ -15,7 +15,7 @@ class HomeController extends Controller
     public function index()
     {
         $listings = $this->marketplace->publicAdvertisementQuery()
-            ->with(['car.primaryImage', 'car.model', 'car.city', 'car.maker', 'car.carType', 'car.fuelType'])
+            ->with(['car.owner', 'car.primaryImage', 'car.model', 'car.city', 'car.maker', 'car.carType', 'car.fuelType'])
             ->latest('published_at')
             ->paginate(10);
 
@@ -23,7 +23,7 @@ class HomeController extends Controller
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now())
             ->whereDoesntHave('listings', fn ($q) => $q->where('listing_type', ListingType::Advertisement))
-            ->with('primaryImage', 'model', 'city', 'maker', 'carType', 'fuelType')
+            ->with('owner', 'primaryImage', 'model', 'city', 'maker', 'carType', 'fuelType')
             ->latest('published_at')
             ->limit(5)
             ->get();

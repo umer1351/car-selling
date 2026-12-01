@@ -2,7 +2,7 @@
     <div class="p-4 xl:px-12 py-4">
         <x-layouts.main-layout title="My Listings">
             <div class="p-4 flex flex-wrap justify-between items-center gap-3">
-                <p class="text-content-secondary text-sm">Bidding and advertisement listings share the same vehicle — no duplicate cars required.</p>
+                <p class="text-content-secondary text-sm">End-user cars are open for dealer bids. Dealer cars are paid advertisements.</p>
                 <a href="{{ route('listings.choose') }}" class="btn-primary inline-flex items-center justify-center px-5 py-2 rounded-md text-sm w-auto">New listing</a>
             </div>
             <div class="p-4 overflow-x-auto">

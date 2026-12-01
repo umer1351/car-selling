@@ -4,6 +4,9 @@
 <div class="hidden md:flex z-10">
     <ul class="flex items-center space-x-4">
         {{-- add new car --}}
+        <li><a href="{{ route('about') }}" class="text-sm text-content-secondary hover:text-accent">About</a></li>
+        <li><a href="{{ route('services') }}" class="text-sm text-content-secondary hover:text-accent">Services</a></li>
+        <li><a href="{{ route('contact') }}" class="text-sm text-content-secondary hover:text-accent">Contact</a></li>
         <li>
             <a href="{{ route('car.create') }}">
                 <x-button title="Add new car"

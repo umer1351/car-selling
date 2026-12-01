@@ -27,6 +27,7 @@ class DealerProfile extends Model
     {
         return [
             'verification_status' => DealerVerificationStatus::class,
+            'advertisement_slots' => 'integer',
         ];
     }
 

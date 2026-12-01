@@ -26,7 +26,7 @@
                 </div>
                 <div class="flex justify-between gap-4">
                     <dt class="text-content-secondary">Amount</dt>
-                    <dd class="text-content-primary">PKR {{ number_format($payment->amount) }}</dd>
+                    <dd class="text-content-primary">AED {{ number_format($payment->amount) }}</dd>
                 </div>
                 <div class="flex justify-between gap-4">
                     <dt class="text-content-secondary">Reference</dt>

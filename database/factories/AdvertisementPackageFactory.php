@@ -18,6 +18,7 @@ class AdvertisementPackageFactory extends Factory
             'name' => fake()->words(2, true).' ad pack',
             'price' => fake()->numberBetween(1_000, 50_000),
             'duration_days' => fake()->randomElement([7, 14, 30]),
+            'slots' => 1,
             'description' => fake()->optional()->sentence(),
             'is_active' => true,
         ];

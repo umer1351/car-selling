@@ -21,6 +21,7 @@
         </button>
     </div>
     {{-- name --}}
+    <x-posted-by :dealer="$car->isPostedByDealer()" />
     <h2 class="font-semibold text-content-primary">{{ $car->year }} - {{ $car->maker->name  }} {{ $car->model->name }}</h2>
     <p class="font-semibold text-lg text-accent">${{ $car->price }}</p>
     <div class="flex flex-wrap gap-2">

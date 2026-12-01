@@ -22,7 +22,7 @@
                                     #{{ $payment->listing->id }} — {{ $payment->listing->car->maker->name }} {{ $payment->listing->car->model->name }}
                                 </td>
                                 <td class="px-4 py-3">{{ $payment->payer->name }}</td>
-                                <td class="px-4 py-3">PKR {{ number_format($payment->amount) }}</td>
+                                <td class="px-4 py-3">AED {{ number_format($payment->amount) }}</td>
                                 <td class="px-4 py-3">{{ $payment->transaction_reference }}</td>
                                 <td class="px-4 py-3 text-right">
                                     <a href="{{ route('admin.payments.show', $payment) }}" class="theme-link text-sm">Review</a>

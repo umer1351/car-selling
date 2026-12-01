@@ -8,10 +8,11 @@
                 <p class="text-content-secondary text-sm">{{ $profile->business_name }}</p>
             @endif
         </section>
-        <div class="grid sm:grid-cols-3 gap-4">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="theme-card p-4"><p class="text-sm text-content-secondary">Active ads</p><p class="text-2xl font-bold">{{ $active_ads->count() }}</p></div>
             <div class="theme-card p-4"><p class="text-sm text-content-secondary">Ads pending payment</p><p class="text-2xl font-bold">{{ $pending_payment_ads }}</p></div>
-            <a href="{{ route('dealer.bidding.index') }}" class="theme-card p-4 hover:border-accent"><p class="text-sm text-content-secondary">Bidding marketplace</p><p class="theme-link text-sm mt-2">Browse →</p></a>
+            <div class="theme-card p-4"><p class="text-sm text-content-secondary">Advertisement slots left</p><p class="text-2xl font-bold">{{ $profile?->advertisement_slots ?? 0 }}</p></div>
+            <a href="{{ route('dealer.bidding.index') }}" class="theme-card p-4 hover:border-accent"><p class="text-sm text-content-secondary">End user cars</p><p class="theme-link text-sm mt-2">Bid →</p></a>
         </div>
         <section class="theme-card p-4">
             <h2 class="font-semibold mb-3">Formal bids submitted</h2>

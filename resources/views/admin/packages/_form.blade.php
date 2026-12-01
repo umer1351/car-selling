@@ -12,7 +12,7 @@
                     @error('name')<span class="text-red-400 text-sm">{{ $message }}</span>@enderror
                 </div>
                 <div>
-                    <label for="price" class="theme-label">Price (PKR)</label>
+                    <label for="price" class="theme-label">Price (AED)</label>
                     <input type="number" name="price" id="price" class="theme-input" min="1" value="{{ old('price', $package->price) }}" required>
                     @error('price')<span class="text-red-400 text-sm">{{ $message }}</span>@enderror
                 </div>
@@ -20,6 +20,11 @@
                     <label for="duration_days" class="theme-label">Duration (days)</label>
                     <input type="number" name="duration_days" id="duration_days" class="theme-input" min="1" max="365" value="{{ old('duration_days', $package->duration_days) }}" required>
                     @error('duration_days')<span class="text-red-400 text-sm">{{ $message }}</span>@enderror
+                </div>
+                <div>
+                    <label for="slots" class="theme-label">Cars included</label>
+                    <input type="number" name="slots" id="slots" class="theme-input" min="1" max="100" value="{{ old('slots', $package->slots ?? 1) }}" required>
+                    @error('slots')<span class="text-red-400 text-sm">{{ $message }}</span>@enderror
                 </div>
                 <div class="flex items-center gap-2 md:pt-8">
                     <input type="hidden" name="is_active" value="0">

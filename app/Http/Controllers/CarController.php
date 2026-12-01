@@ -123,7 +123,7 @@ class CarController extends Controller
             ],
         ];
         $query = Car::where('published_at', '<', now());
-        $query->with('primaryImage', 'model', 'city', 'maker', 'carType', 'fuelType');
+        $query->with('owner', 'primaryImage', 'model', 'city', 'maker', 'carType', 'fuelType');
 
         // maker
         $query->when(request('maker_id'), function ($query) {
@@ -216,7 +216,7 @@ class CarController extends Controller
     {
         $cars = Auth::user()
             ->favouriteCars()
-            ->with('primaryImage', 'model', 'city', 'maker', 'carType', 'fuelType')
+            ->with('owner', 'primaryImage', 'model', 'city', 'maker', 'carType', 'fuelType')
             ->where('deleted_at', null)
             ->orderBy('published_at', 'desc')
             ->paginate(10);

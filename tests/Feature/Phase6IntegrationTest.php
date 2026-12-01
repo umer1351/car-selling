@@ -44,18 +44,18 @@ function phase6Car(User $owner): Car
 }
 
 it('workflow A: paid advertisement becomes publicly visible after admin verification', function () {
-    $customer = phase6Customer();
+    $dealer = phase6ApprovedDealer();
     $admin = User::factory()->admin()->create();
-    $car = phase6Car($customer);
+    $car = phase6Car($dealer);
     $package = AdvertisementPackage::factory()->create();
     BankAccount::factory()->create();
 
-    $listing = app(CarListingService::class)->createAdvertisementListing($customer, $car, false);
+    $listing = app(CarListingService::class)->createAdvertisementListing($dealer, $car, false);
 
     $this->get(route('marketplace.show', $listing))->assertNotFound();
 
     $payment = app(AdvertisementPaymentService::class)->submitPayment(
-        $customer,
+        $dealer,
         $listing,
         $package,
         'TXN-A',
@@ -117,11 +117,11 @@ it('workflow D: expired advertisement disappears from public marketplace', funct
 });
 
 it('workflow E: unpaid advertisement never appears publicly', function () {
-    $customer = phase6Customer();
-    $car = phase6Car($customer);
+    $dealer = phase6ApprovedDealer();
+    $car = phase6Car($dealer);
     $car->update(['published_at' => now()]);
 
-    $listing = app(CarListingService::class)->createAdvertisementListing($customer, $car, false);
+    $listing = app(CarListingService::class)->createAdvertisementListing($dealer, $car, false);
 
     $this->get(route('marketplace.index', ['type' => 'advertisement']))
         ->assertDontSee($car->vin);

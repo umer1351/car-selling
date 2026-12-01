@@ -3,6 +3,7 @@
     <main class="max-w-screen-2xl mx-auto h-full flex-grow w-full p-2 md:p-4 space-y-4">
         <div class="py-4">
             <h1 class="text-3xl font-bold text-content-primary">{{$car->maker->name}} {{$car->model->name}} - {{$car->year}}</h1>
+            <div class="mt-2"><x-posted-by :dealer="$car->isPostedByDealer()" /></div>
             <p class="text-content-secondary">{{$car->city->name}} - {{$car->published_at}}</p>
         </div>
         <div class="flex gap-4 flex-col xl:flex-row">
@@ -33,12 +34,20 @@
                 <x-car-detail :$car/>
                 <hr class="border-surface-border">
 
-                <x-car-owner-profile
-                    :name="$car->owner->name"
-                    :totalCars="$car->owner->cars()->count()"
-                />
+                @php
+                    $viewer = auth()->user();
+                    $canSeeOwner = $viewer && ($viewer->isAdmin() || $viewer->id === $car->user_id);
+                @endphp
 
-                <x-car-owner-contact :phone="$car->phone??$car->owner->phone" />
+                @if ($canSeeOwner)
+                    <x-car-owner-profile
+                        :name="$car->owner->name"
+                        :totalCars="$car->owner->cars()->count()"
+                    />
+                    <x-car-owner-contact :phone="$car->phone??$car->owner->phone" />
+                @else
+                    <x-admin-contact :intent="$car->isPostedByDealer() ? 'advertisement' : 'purchase'" />
+                @endif
             </div>
         </div>
         <x-car-description :carDescription="$car->description"/>

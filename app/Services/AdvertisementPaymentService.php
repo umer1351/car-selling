@@ -7,6 +7,7 @@ use App\Enums\ListingPaymentStatus;
 use App\Enums\ListingType;
 use App\Models\AdvertisementPackage;
 use App\Models\CarListing;
+use App\Models\DealerProfile;
 use App\Models\ListingPayment;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
@@ -155,6 +156,18 @@ class AdvertisementPaymentService
             ])->save();
 
             $listing->car()->update(['published_at' => $startsAt]);
+
+            $extraSlots = max(0, (int) $package->slots - 1);
+            if ($extraSlots > 0) {
+                $profile = DealerProfile::query()
+                    ->where('user_id', $payment->user_id)
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($profile) {
+                    $profile->increment('advertisement_slots', $extraSlots);
+                }
+            }
 
             return $payment->fresh(['listing', 'package', 'verifiedBy']);
         });

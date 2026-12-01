@@ -4,8 +4,10 @@ namespace App\Services;
 
 use App\Enums\CarListingStatus;
 use App\Enums\ListingType;
+use App\Enums\UserRole;
 use App\Models\Car;
 use App\Models\CarListing;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -39,7 +41,8 @@ class MarketplaceService
             ->where('listing_type', ListingType::Bidding)
             ->where('status', CarListingStatus::Active)
             ->whereNotNull('ends_at')
-            ->where('ends_at', '>', now());
+            ->where('ends_at', '>', now())
+            ->whereHas('car.owner', fn (Builder $q) => $q->where('role', UserRole::Customer->value));
     }
 
     /**
@@ -56,7 +59,8 @@ class MarketplaceService
    */
     public function paginatePublic(Request $request): LengthAwarePaginator
     {
-        $type = $request->string('type', 'advertisement')->toString();
+        $dealerView = $request->user()?->isDealer() === true;
+        $type = $dealerView ? 'bidding' : $request->string('type', 'advertisement')->toString();
 
         $query = match ($type) {
             'bidding' => $this->publicBiddingQuery(),
@@ -67,6 +71,7 @@ class MarketplaceService
         $this->applySorting($query, $request);
 
         $query->with([
+            'car.owner',
             'car.maker',
             'car.model',
             'car.city',
@@ -115,7 +120,7 @@ class MarketplaceService
         };
     }
 
-    public function resolvePublicListing(CarListing $listing): ?CarListing
+    public function resolvePublicListing(CarListing $listing, ?User $viewer = null): ?CarListing
     {
         $listing = $this->expiryService->syncListingIfExpired($listing);
 
@@ -133,7 +138,8 @@ class MarketplaceService
             return null;
         }
 
-        return $listing->load([
+        $listing->load([
+            'car.owner',
             'car.maker',
             'car.model',
             'car.city',
@@ -141,5 +147,11 @@ class MarketplaceService
             'car.carType',
             'car.fuelType',
         ])->loadCount(['bids', 'offers']);
+
+        if ($viewer?->isDealer() && (! $isPublicBidding || ! $listing->car->owner?->isCustomer())) {
+            return null;
+        }
+
+        return $listing;
     }
 }

@@ -377,3 +377,35 @@ it('rejects competing pending payments from accepting twice via admin', function
     expect(fn () => $this->payments->verifyPayment($admin, $payment->fresh()))
         ->toThrow(Illuminate\Validation\ValidationException::class);
 });
+
+it('grants remaining advertisement slots when a dealer package is verified', function () {
+    $dealer = approvedDealerUser();
+    $admin = User::factory()->admin()->create();
+    $listing = adListingFor($dealer);
+    $package = AdvertisementPackage::factory()->create([
+        'name' => '5 cars',
+        'price' => 500,
+        'slots' => 5,
+        'duration_days' => 30,
+    ]);
+
+    $payment = $this->payments->submitPayment(
+        $dealer,
+        $listing,
+        $package,
+        'TXN-SLOTS',
+        UploadedFile::fake()->image('proof.jpg')
+    );
+
+    $this->payments->verifyPayment($admin, $payment);
+
+    expect($dealer->dealerProfile->fresh()->advertisement_slots)->toBe(4);
+    expect($listing->fresh()->status)->toBe(CarListingStatus::Active);
+
+    $nextCar = Car::factory()->create(['user_id' => $dealer->id]);
+    $next = app(\App\Services\CarListingService::class)->createAdvertisementListing($dealer, $nextCar);
+
+    expect($next->status)->toBe(CarListingStatus::Active);
+    expect($next->allow_dealer_offers)->toBeFalse();
+    expect($dealer->dealerProfile->fresh()->advertisement_slots)->toBe(3);
+});

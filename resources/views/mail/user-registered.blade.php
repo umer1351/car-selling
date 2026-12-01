@@ -144,7 +144,7 @@
                 <div class="social-links">
                     <a href="#">Facebook</a>
                     <a href="#">Twitter</a>
-                    <a href="#">Instagram</a>
+                    <a href="{{ config('harrys.instagram') }}">Instagram</a>
                 </div>
             </div>
         </div>

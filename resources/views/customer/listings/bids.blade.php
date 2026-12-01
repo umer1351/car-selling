@@ -7,6 +7,7 @@
             <p class="text-sm text-content-secondary uppercase">Received dealer offers</p>
             <h1 class="text-2xl font-bold text-content-primary">{{ $carListing->car->year }} {{ $carListing->car->maker->name }} {{ $carListing->car->model->name }}</h1>
             <p class="text-content-secondary text-sm mt-1">List price ${{ number_format($carListing->car->price) }} · Closes {{ $carListing->ends_at?->format('d-m-Y H:i') }}</p>
+            <p class="text-content-secondary text-sm mt-2">Dealer contact details stay hidden. Harry's Auto Hub contacts the dealer and closes the deal. Email {{ config('harrys.email') }} or call {{ config('harrys.phone') }}.</p>
             @if ($carListing->car->primaryImage)
                 <img src="{{ asset('storage/'.$carListing->car->primaryImage->image_path) }}" class="mt-4 max-h-48 rounded-lg border border-surface-border" alt="">
             @endif
@@ -26,8 +27,7 @@
                     @forelse ($bids as $bid)
                         <tr class="border-b border-surface-border {{ $bid->status->value === 'accepted' ? 'bg-green-950/20' : '' }}">
                             <td class="px-4 py-3">
-                                <p class="font-medium text-content-primary">{{ $bid->dealer->dealerProfile->business_name ?? $bid->dealer->name }}</p>
-                                <p class="text-xs text-content-secondary">{{ $bid->dealer->dealerProfile->business_phone ?? '' }}</p>
+                                <p class="font-medium text-content-primary">Dealer bid</p>
                             </td>
                             <td class="px-4 py-3 text-accent font-bold text-lg">${{ number_format($bid->amount) }}</td>
                             <td class="px-4 py-3 text-content-secondary">{{ $bid->created_at->format('d-m-Y H:i') }}</td>

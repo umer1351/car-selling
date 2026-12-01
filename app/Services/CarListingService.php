@@ -7,6 +7,7 @@ use App\Enums\ListingType;
 use App\Enums\UserRole;
 use App\Models\Car;
 use App\Models\CarListing;
+use App\Models\DealerProfile;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -32,18 +33,14 @@ class CarListingService
             return;
         }
 
-        if ($user->isCustomer()) {
-            return;
-        }
-
-        if ($user->isDealer() && ! $user->isApprovedDealer()) {
+        if ($user->isDealer()) {
             throw ValidationException::withMessages([
                 'listing_type' => ['Pending dealers cannot create advertisement listings.'],
             ]);
         }
 
         throw ValidationException::withMessages([
-            'listing_type' => ['You are not allowed to create advertisement listings.'],
+            'listing_type' => ['Only approved dealers can advertise cars.'],
         ]);
     }
 
@@ -98,27 +95,43 @@ class CarListingService
         });
     }
 
-    public function createAdvertisementListing(User $user, Car $car, bool $allowDealerOffers): CarListing
+    public function createAdvertisementListing(User $user, Car $car, bool $allowDealerOffers = false): CarListing
     {
         $this->assertCanCreateAdvertisement($user);
         $this->assertCarOwnedBy($user, $car);
         $this->assertNoOpenListingOfType($car, ListingType::Advertisement);
 
-        if ($allowDealerOffers && ! $user->isCustomer()) {
-            throw ValidationException::withMessages([
-                'allow_dealer_offers' => ['Only customer advertisements can enable dealer offers.'],
-            ]);
-        }
+        return DB::transaction(function () use ($car, $user) {
+            $profile = DealerProfile::query()
+                ->where('user_id', $user->id)
+                ->lockForUpdate()
+                ->first();
 
-        return DB::transaction(function () use ($car, $allowDealerOffers, $user) {
+            $useSlot = $profile !== null && $profile->advertisement_slots > 0;
+
+            if ($useSlot) {
+                $profile->decrement('advertisement_slots');
+            }
+
             $listing = new CarListing([
-                'allow_dealer_offers' => $user->isCustomer() && $allowDealerOffers,
+                'allow_dealer_offers' => false,
             ]);
             $listing->car_id = $car->id;
             $listing->listing_type = ListingType::Advertisement;
-            $listing->status = CarListingStatus::PendingPayment;
-            $listing->published_at = null;
-            $listing->save();
+
+            if ($useSlot) {
+                $startsAt = now();
+                $listing->status = CarListingStatus::Active;
+                $listing->starts_at = $startsAt;
+                $listing->ends_at = $startsAt->copy()->addDays(30);
+                $listing->published_at = $startsAt;
+                $listing->save();
+                $car->update(['published_at' => $startsAt]);
+            } else {
+                $listing->status = CarListingStatus::PendingPayment;
+                $listing->published_at = null;
+                $listing->save();
+            }
 
             return $listing->fresh(['car.maker', 'car.model']);
         });

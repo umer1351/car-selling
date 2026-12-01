@@ -16,6 +16,7 @@ class AdvertisementPackage extends Model
         'name',
         'price',
         'duration_days',
+        'slots',
         'description',
         'is_active',
     ];
@@ -25,6 +26,7 @@ class AdvertisementPackage extends Model
         return [
             'price' => 'integer',
             'duration_days' => 'integer',
+            'slots' => 'integer',
             'is_active' => 'boolean',
         ];
     }

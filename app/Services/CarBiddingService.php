@@ -49,6 +49,12 @@ class CarBiddingService
                 'listing' => ['This bidding listing has expired.'],
             ]);
         }
+
+        if (! $listing->car->owner?->isCustomer()) {
+            throw ValidationException::withMessages([
+                'listing' => ['Bids are only allowed on cars posted by end users.'],
+            ]);
+        }
     }
 
     public function assertDealerNotOwner(User $dealer, CarListing $listing): void

@@ -21,17 +21,20 @@ class PublicMarketplaceController extends Controller
         $makers = Maker::query()->orderBy('name')->get(['id', 'name']);
         $cities = City::query()->orderBy('name')->limit(100)->get(['id', 'name']);
 
+        $dealerView = $request->user()?->isDealer() === true;
+
         return view('marketplace.index', [
             'listings' => $listings,
             'makers' => $makers,
             'cities' => $cities,
-            'type' => $request->string('type', 'advertisement')->toString(),
+            'type' => $dealerView ? 'bidding' : $request->string('type', 'advertisement')->toString(),
+            'dealerView' => $dealerView,
         ]);
     }
 
-    public function show(CarListing $carListing): View
+    public function show(Request $request, CarListing $carListing): View
     {
-        $listing = $this->marketplace->resolvePublicListing($carListing);
+        $listing = $this->marketplace->resolvePublicListing($carListing, $request->user());
 
         abort_if($listing === null, 404);
 
